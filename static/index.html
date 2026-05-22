@@ -8,182 +8,146 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0f;
-    --surface: #111118;
-    --surface2: #1a1a24;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --accent: #e8ff47;
-    --accent-dim: rgba(232,255,71,0.12);
-    --accent-dim2: rgba(232,255,71,0.06);
-    --red: #ff4757;
-    --red-dim: rgba(255,71,87,0.12);
-    --teal: #2ed8a3;
-    --teal-dim: rgba(46,216,163,0.12);
-    --text: #f0f0f0;
-    --muted: #666680;
-    --muted2: #444458;
+    --bg: #0a0a0f; --surface: #111118; --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+    --accent: #e8ff47; --accent-dim: rgba(232,255,71,0.12); --accent-dim2: rgba(232,255,71,0.06);
+    --red: #ff4757; --red-dim: rgba(255,71,87,0.12);
+    --teal: #2ed8a3; --teal-dim: rgba(46,216,163,0.12);
+    --text: #f0f0f0; --muted: #666680; --muted2: #444458;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; min-height: 100vh; }
-
-  /* SIDEBAR */
   .layout { display: flex; min-height: 100vh; }
   .sidebar { width: 220px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 10; }
   .logo { padding: 28px 24px 20px; border-bottom: 1px solid var(--border); }
   .logo-word { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 3px; color: var(--accent); line-height: 1; }
   .logo-sub { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
-
   nav { padding: 16px 0; flex: 1; }
-  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 24px; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 400; transition: all 0.15s; border-left: 2px solid transparent; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 24px; cursor: pointer; color: var(--muted); font-size: 13px; transition: all 0.15s; border-left: 2px solid transparent; }
   .nav-item:hover { color: var(--text); background: var(--accent-dim2); }
   .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-dim2); }
   .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
-
   .sidebar-bottom { padding: 16px 24px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
   .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); margin-right: 6px; }
-
-  /* MAIN */
-  .main { margin-left: 220px; flex: 1; padding: 0; }
+  .main { margin-left: 220px; flex: 1; }
   .topbar { padding: 20px 32px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--surface); position: sticky; top: 0; z-index: 5; }
-  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--text); }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; }
   .topbar-right { display: flex; align-items: center; gap: 12px; }
-  .time-badge { font-size: 12px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 5px 12px; border-radius: 20px; font-variant-numeric: tabular-nums; }
-
+  .time-badge { font-size: 12px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 5px 12px; border-radius: 20px; }
   .content { padding: 28px 32px; }
-
-  /* METRICS */
   .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
   .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; position: relative; overflow: hidden; }
   .metric::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); opacity: 0; transition: opacity 0.2s; }
   .metric:hover::before { opacity: 1; }
   .metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
-  .metric-value { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--text); letter-spacing: 1px; line-height: 1; }
+  .metric-value { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; line-height: 1; }
   .metric-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
   .metric.accent .metric-value { color: var(--accent); }
-  .metric.red .metric-value { color: var(--red); }
   .metric.teal .metric-value { color: var(--teal); }
-
-  /* TABLES */
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 20px; }
   .card-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); }
   .card-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 500; }
   .search-input { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 8px; padding: 7px 14px; font-size: 13px; font-family: inherit; width: 220px; outline: none; transition: border-color 0.15s; }
   .search-input:focus { border-color: var(--accent); }
   .search-input::placeholder { color: var(--muted); }
-
   table { width: 100%; border-collapse: collapse; }
   th { padding: 10px 20px; text-align: left; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; border-bottom: 1px solid var(--border); background: var(--surface2); }
-  td { padding: 13px 20px; border-bottom: 1px solid var(--border); color: var(--text); font-size: 13px; }
+  td { padding: 11px 20px; border-bottom: 1px solid var(--border); font-size: 13px; }
   tr:last-child td { border-bottom: none; }
-  tbody tr { transition: background 0.1s; }
   tbody tr:hover td { background: rgba(255,255,255,0.02); }
-
-  /* BADGES */
-  .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; letter-spacing: 0.3px; }
-  .badge-active  { background: var(--teal-dim); color: var(--teal); }
-  .badge-done    { background: var(--surface2); color: var(--muted); }
-  .badge-free    { background: var(--teal-dim); color: var(--teal); }
-  .badge-busy    { background: var(--accent-dim); color: var(--accent); }
-  .badge-repair  { background: var(--red-dim); color: var(--red); }
-
-  /* BUTTONS */
-  .btn { font-family: inherit; font-size: 12px; padding: 7px 16px; border-radius: 8px; border: 1px solid var(--border2); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.15s; letter-spacing: 0.3px; }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
+  .badge-active { background: var(--teal-dim); color: var(--teal); }
+  .badge-done   { background: var(--surface2); color: var(--muted); }
+  .badge-free   { background: var(--teal-dim); color: var(--teal); }
+  .badge-busy   { background: var(--red-dim);    color: var(--red);    }
+  .badge-repair { background: var(--accent-dim); color: var(--accent); }
+  .btn { font-family: inherit; font-size: 12px; padding: 7px 16px; border-radius: 8px; border: 1px solid var(--border2); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.15s; }
   .btn:hover { color: var(--text); border-color: var(--accent); }
   .btn-accent { background: var(--accent); color: #0a0a0f; border-color: var(--accent); font-weight: 500; }
   .btn-accent:hover { background: #d4e83d; border-color: #d4e83d; color: #0a0a0f; }
-
-  /* PAGES */
-  .page { display: none; }
-  .page.active { display: block; }
-
-  /* CHART */
-  .chart-wrap { padding: 20px; position: relative; height: 200px; }
-
-  /* GRID */
+  .btn-icon { padding: 4px 8px; font-size: 13px; border-radius: 6px; border: 1px solid transparent; background: transparent; cursor: pointer; transition: all 0.15s; line-height: 1; }
+  .btn-edit  { color: var(--muted); } .btn-edit:hover  { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .btn-del   { color: var(--muted); } .btn-del:hover   { color: var(--red);    border-color: var(--red);    background: var(--red-dim); }
+  .btn-end   { color: var(--muted); } .btn-end:hover   { color: var(--teal);   border-color: var(--teal);   background: var(--teal-dim); }
+  .page { display: none; } .page.active { display: block; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-  /* FORM MODAL */
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; align-items: center; justify-content: center; }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; }
   .modal-overlay.open { display: flex; }
-  .modal { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; width: 420px; padding: 28px; }
+  .modal { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; width: 440px; padding: 28px; max-height: 90vh; overflow-y: auto; }
   .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; margin-bottom: 20px; color: var(--accent); }
   .form-group { margin-bottom: 14px; }
   .form-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 5px; display: block; }
   .form-input { width: 100%; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 8px; padding: 9px 14px; font-size: 13px; font-family: inherit; outline: none; transition: border-color 0.15s; }
   .form-input:focus { border-color: var(--accent); }
   .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-
   .empty { padding: 40px; text-align: center; color: var(--muted); font-size: 13px; }
-
-  /* LOADING */
-  .loading { padding: 30px; text-align: center; color: var(--muted); font-size: 12px; letter-spacing: 1px; }
+  .loading { padding: 30px; text-align: center; color: var(--muted); font-size: 12px; }
   .pulse { animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
-
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  /* Analytics */
+  .analytics-form { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .analytics-result { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .analytics-result table td, .analytics-result table th { padding: 10px 16px; }
   @media (max-width: 900px) {
-    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metrics { grid-template-columns: repeat(2,1fr); }
     .grid-2 { grid-template-columns: 1fr; }
     .sidebar { width: 60px; }
-    .logo-word, .logo-sub, .nav-item span, .sidebar-bottom { display: none; }
+    .logo-word,.logo-sub,.nav-item span,.sidebar-bottom { display: none; }
     .main { margin-left: 60px; }
     .nav-item { justify-content: center; padding: 12px; }
     .content { padding: 20px 16px; }
-    .topbar { padding: 16px; }
   }
 </style>
 </head>
 <body>
-
 <div class="layout">
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="logo">
       <div class="logo-word">FEVER</div>
-      <div class="logo-word" style="color: var(--text); font-size: 20px; margin-top: -4px;">CLUB</div>
+      <div class="logo-word" style="color:var(--text);font-size:20px;margin-top:-4px">CLUB</div>
       <div class="logo-sub">Admin Panel</div>
     </div>
     <nav>
-      <div class="nav-item active" onclick="go('overview')">
+      <div class="nav-item active" onclick="go('overview',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         <span>Обзор</span>
       </div>
-      <div class="nav-item" onclick="go('clients')">
+      <div class="nav-item" onclick="go('clients',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4"/><circle cx="17" cy="17" r="4"/><path d="M17 13v4l2 2"/></svg>
         <span>Клиенты</span>
       </div>
-      <div class="nav-item" onclick="go('sessions')">
+      <div class="nav-item" onclick="go('sessions',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         <span>Сеансы</span>
       </div>
-      <div class="nav-item" onclick="go('halls')">
+      <div class="nav-item" onclick="go('halls',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>Залы и ПК</span>
       </div>
-      <div class="nav-item" onclick="go('orders')">
+      <div class="nav-item" onclick="go('orders',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span>Заказы</span>
       </div>
-      <div class="nav-item" onclick="go('staff')">
+      <div class="nav-item" onclick="go('staff',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>Персонал</span>
       </div>
+      <div class="nav-item" onclick="go('analytics',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Аналитика</span>
+      </div>
     </nav>
-    <div class="sidebar-bottom">
-      <span class="status-dot"></span>БД подключена
-    </div>
+    <div class="sidebar-bottom"><span class="status-dot"></span>БД подключена</div>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
     <div class="topbar">
       <div class="page-title" id="page-title">Обзор</div>
       <div class="topbar-right">
         <div class="time-badge" id="clock">00:00:00</div>
-        <button class="btn btn-accent" id="topbar-action" onclick="openAddModal()">+ Добавить</button>
+        <button class="btn btn-accent" id="topbar-action" style="display:none" onclick="openAddModal()">+ Добавить</button>
       </div>
     </div>
-
     <div class="content">
 
       <!-- ОБЗОР -->
@@ -195,14 +159,8 @@
           <div class="metric"><div class="metric-label">Средний чек</div><div class="metric-value" id="m-avg">—</div><div class="metric-sub">по заказам</div></div>
         </div>
         <div class="grid-2">
-          <div class="card">
-            <div class="card-head"><span class="card-title">Активные сеансы</span></div>
-            <div id="active-sessions-list"><div class="loading pulse">Загрузка...</div></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><span class="card-title">Последние заказы</span></div>
-            <div id="recent-orders-list"><div class="loading pulse">Загрузка...</div></div>
-          </div>
+          <div class="card"><div class="card-head"><span class="card-title">Активные сеансы</span></div><div id="active-sessions-list"><div class="loading pulse">Загрузка...</div></div></div>
+          <div class="card"><div class="card-head"><span class="card-title">Последние заказы</span></div><div id="recent-orders-list"><div class="loading pulse">Загрузка...</div></div></div>
         </div>
       </div>
 
@@ -219,35 +177,78 @@
 
       <!-- СЕАНСЫ -->
       <div id="page-sessions" class="page">
-        <div class="metrics" style="grid-template-columns: repeat(3,1fr); margin-bottom: 20px;">
+        <div class="metrics" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
           <div class="metric teal"><div class="metric-label">Активных</div><div class="metric-value" id="s-active">—</div></div>
           <div class="metric"><div class="metric-label">Сегодня всего</div><div class="metric-value" id="s-today">—</div></div>
           <div class="metric"><div class="metric-label">Ср. длительность</div><div class="metric-value" id="s-avg">—</div><div class="metric-sub">часов</div></div>
         </div>
-        <div class="card">
-          <div class="card-head"><span class="card-title">Последние сеансы</span></div>
-          <div id="sessions-body"><div class="loading pulse">Загрузка...</div></div>
-        </div>
+        <div class="card"><div class="card-head"><span class="card-title">Последние сеансы</span></div><div id="sessions-body"><div class="loading pulse">Загрузка...</div></div></div>
       </div>
 
       <!-- ЗАЛЫ -->
-      <div id="page-halls" class="page">
-        <div id="halls-body"><div class="loading pulse">Загрузка...</div></div>
-      </div>
+      <div id="page-halls" class="page"><div id="halls-body"><div class="loading pulse">Загрузка...</div></div></div>
 
       <!-- ЗАКАЗЫ -->
       <div id="page-orders" class="page">
-        <div class="card">
-          <div class="card-head"><span class="card-title">Заказы</span></div>
-          <div id="orders-body"><div class="loading pulse">Загрузка...</div></div>
-        </div>
+        <div class="card"><div class="card-head"><span class="card-title">Заказы</span></div><div id="orders-body"><div class="loading pulse">Загрузка...</div></div></div>
       </div>
 
       <!-- ПЕРСОНАЛ -->
       <div id="page-staff" class="page">
+        <div class="card"><div class="card-head"><span class="card-title">Персонал</span></div><div id="staff-body"><div class="loading pulse">Загрузка...</div></div></div>
+      </div>
+
+      <!-- АНАЛИТИКА -->
+      <div id="page-analytics" class="page">
+        <!-- Топ клиентов -->
+        <div class="card" style="margin-bottom:28px">
+          <div class="card-head"><span class="card-title">Топ клиентов по расходам</span></div>
+          <div style="padding:20px">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
+              <div>
+                <label class="form-label">Период от</label>
+                <input class="form-input" style="width:160px" type="date" id="a1-from">
+              </div>
+              <div>
+                <label class="form-label">Период до</label>
+                <input class="form-input" style="width:160px" type="date" id="a1-to">
+              </div>
+              <div>
+                <label class="form-label">Топ N</label>
+                <input class="form-input" style="width:80px" type="number" id="a1-limit" value="10" min="1" max="100">
+              </div>
+              <button class="btn btn-accent" onclick="runTopClients()">Выполнить</button>
+            </div>
+            <div id="a1-result"></div>
+          </div>
+        </div>
+        <!-- Загруженность залов -->
         <div class="card">
-          <div class="card-head"><span class="card-title">Персонал</span></div>
-          <div id="staff-body"><div class="loading pulse">Загрузка...</div></div>
+          <div class="card-head"><span class="card-title">Загруженность залов за день</span></div>
+          <div style="padding:20px">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px">
+              <div>
+                <label class="form-label">Дата</label>
+                <input class="form-input" style="width:180px" type="date" id="a2-date">
+              </div>
+              <button class="btn btn-accent" onclick="runHallLoad()">Выполнить</button>
+            </div>
+            <div id="a2-result"></div>
+          </div>
+        </div>
+        <!-- Топ продуктов -->
+        <div class='card' style='margin-top:28px'>
+          <div class='card-head'><span class='card-title'>Топ продуктов по заказам</span></div>
+          <div style='padding:20px'>
+            <div style='display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px'>
+              <div>
+                <label class='form-label'>Топ N</label>
+                <input class='form-input' style='width:80px' type='number' id='a3-limit' value='10' min='1' max='100'>
+              </div>
+              <button class='btn btn-accent' onclick='runTopProducts()'>Выполнить</button>
+            </div>
+            <div id='a3-result'></div>
+          </div>
         </div>
       </div>
 
@@ -255,25 +256,48 @@
   </main>
 </div>
 
-<!-- ADD CLIENT MODAL -->
-<div class="modal-overlay" id="modal">
+<!-- MODAL: КЛИЕНТ (добавить / редактировать) -->
+<div class="modal-overlay" id="modal-client">
   <div class="modal">
-    <div class="modal-title">Новый клиент</div>
-    <div class="form-group">
-      <label class="form-label">ФИО</label>
-      <input class="form-input" id="f-name" placeholder="Иванов Иван Иванович">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Телефон</label>
-      <input class="form-input" id="f-phone" placeholder="+7 900 000-00-00">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Возраст</label>
-      <input class="form-input" id="f-age" type="number" placeholder="25">
-    </div>
+    <div class="modal-title" id="modal-client-title">Новый клиент</div>
+    <div class="form-group"><label class="form-label">ФИО</label><input class="form-input" id="f-name" placeholder="Иванов Иван Иванович"></div>
+    <div class="form-group"><label class="form-label">Телефон</label><input class="form-input" id="f-phone" placeholder="+7 900 000-00-00"></div>
+    <div class="form-group"><label class="form-label">Возраст</label><input class="form-input" id="f-age" type="number" placeholder="25"></div>
     <div class="form-actions">
-      <button class="btn" onclick="closeModal()">Отмена</button>
-      <button class="btn btn-accent" onclick="addClient()">Добавить</button>
+      <button class="btn" onclick="closeAllModals()">Отмена</button>
+      <button class="btn btn-accent" id="btn-save-client" onclick="saveClient()">Добавить</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: СЕАНС (добавить) -->
+<div class="modal-overlay" id="modal-session">
+  <div class="modal">
+    <div class="modal-title">Новый сеанс</div>
+    <div class="form-group"><label class="form-label">Клиент</label><select class="form-input" id="fs-client"></select></div>
+    <div class="form-group"><label class="form-label">Зал</label><select class="form-input" id="fs-hall" onchange="filterSessionComputers()"></select></div>
+    <div class="form-group"><label class="form-label">Компьютер</label><select class="form-input" id="fs-computer"></select></div>
+    <div class="form-group"><label class="form-label">Тариф</label><select class="form-input" id="fs-tariff"></select></div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeAllModals()">Отмена</button>
+      <button class="btn btn-accent" onclick="addSession()">Начать</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: СОТРУДНИК -->
+<div class="modal-overlay" id="modal-staff">
+  <div class="modal">
+    <div class="modal-title" id="modal-staff-title">Сотрудник</div>
+    <div class="form-group"><label class="form-label">ФИО</label><input class="form-input" id="fst-name"></div>
+    <div class="form-group"><label class="form-label">Категория</label><input class="form-input" id="fst-cat"></div>
+    <div class="form-group"><label class="form-label">Телефон</label><input class="form-input" id="fst-phone"></div>
+    <div class="form-group"><label class="form-label">Адрес</label><input class="form-input" id="fst-addr"></div>
+    <div class="form-group"><label class="form-label">Начало смены (ЧЧ:ММ)</label><input class="form-input" id="fst-start" placeholder="09:00"></div>
+    <div class="form-group"><label class="form-label">Конец смены (ЧЧ:ММ)</label><input class="form-input" id="fst-end" placeholder="21:00"></div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeAllModals()">Отмена</button>
+      <button class="btn btn-accent" id="btn-save-staff" onclick="saveStaff()">Сохранить</button>
     </div>
   </div>
 </div>
@@ -282,83 +306,70 @@
 const API = '';
 let currentPage = 'overview';
 let allClients = [];
+let editingClientId = null;
+let editingStaffId = null;
 
-const pageTitles = {
-  overview: 'Обзор', clients: 'Клиенты', sessions: 'Сеансы',
-  halls: 'Залы и ПК', orders: 'Заказы', staff: 'Персонал'
-};
+const pageTitles = { overview:'Обзор', clients:'Клиенты', sessions:'Сеансы', halls:'Залы и ПК', orders:'Заказы', staff:'Персонал', analytics:'Аналитика' };
+const ADD_BTN_PAGES = new Set(['clients','sessions']);
 
-function go(page) {
+function go(page, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
-  event.currentTarget.classList.add('active');
+  if (el) el.classList.add('active');
   document.getElementById('page-title').textContent = pageTitles[page];
   currentPage = page;
+  document.getElementById('topbar-action').style.display = ADD_BTN_PAGES.has(page) ? '' : 'none';
   loadPage(page);
 }
 
 function loadPage(page) {
-  if (page === 'overview') loadOverview();
-  else if (page === 'clients') loadClients();
-  else if (page === 'sessions') loadSessions();
-  else if (page === 'halls') loadHalls();
-  else if (page === 'orders') loadOrders();
-  else if (page === 'staff') loadStaff();
+  const map = { overview: loadOverview, clients: loadClients, sessions: loadSessions, halls: loadHalls, orders: loadOrders, staff: loadStaff };
+  if (map[page]) map[page]();
 }
 
 async function api(path) {
   try {
     const r = await fetch(API + path);
-    if (!r.ok) throw new Error(r.status);
+    if (!r.ok) {
+      const err = await r.json().catch(() => ({}));
+      return { __error: err.detail || 'HTTP ' + r.status };
+    }
     return await r.json();
   } catch (e) {
-    return null;
+    return { __error: 'Нет соединения с сервером' };
   }
 }
 
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+}
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeAllModals(); }));
+
+// ─── ОБЗОР ────────────────────────────────────────────────────────────────
 async function loadOverview() {
   const [clients, sessionStats, orderStats, sessions, orders] = await Promise.all([
     api('/api/clients'), api('/api/sessions/stats/today'),
-    api('/api/orders/stats/today'), api('/api/sessions?status=active'),
-    api('/api/orders?limit=5')
+    api('/api/orders/stats/today'), api('/api/sessions?status=active'), api('/api/orders?limit=5')
   ]);
   if (clients) document.getElementById('m-clients').textContent = clients.length;
-  if (sessionStats) {
-    document.getElementById('m-active').textContent = sessionStats.active_count ?? '—';
-  }
+  if (sessionStats) document.getElementById('m-active').textContent = sessionStats.active_count ?? '—';
   if (orderStats) {
     document.getElementById('m-orders').textContent = orderStats.order_count ?? '—';
-    document.getElementById('m-revenue').textContent = orderStats.revenue ? '₽' + Number(orderStats.revenue).toLocaleString('ru') : '—';
-    document.getElementById('m-avg').textContent = orderStats.avg_check ? '₽' + Math.round(orderStats.avg_check) : '—';
+    document.getElementById('m-revenue').textContent = orderStats.revenue ? '₽'+Number(orderStats.revenue).toLocaleString('ru') : '—';
+    document.getElementById('m-avg').textContent = orderStats.avg_check ? '₽'+Math.round(orderStats.avg_check) : '—';
   }
-  renderActiveSessions(sessions);
-  renderRecentOrders(orders);
+  const asl = document.getElementById('active-sessions-list');
+  if (!sessions?.length) { asl.innerHTML = '<div class="empty">Активных сеансов нет</div>'; }
+  else asl.innerHTML = `<table><thead><tr><th>Клиент</th><th>ПК</th><th>Тариф</th><th>Начало</th></tr></thead><tbody>`+
+    sessions.slice(0,8).map(s=>`<tr><td>${s.client_name||'—'}</td><td>${s.network_name||'—'}</td><td>${s.tariff_name||'—'}</td><td>${s.start_time?new Date(s.start_time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'—'}</td></tr>`).join('')+`</tbody></table>`;
+  const rol = document.getElementById('recent-orders-list');
+  if (!orders?.length) { rol.innerHTML = '<div class="empty">Заказов нет</div>'; }
+  else rol.innerHTML = `<table><thead><tr><th>Клиент</th><th>Время</th><th>Сумма</th></tr></thead><tbody>`+
+    orders.map(o=>`<tr><td>${o.client_name||'—'}</td><td>${o.order_time?new Date(o.order_time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'—'}</td><td>₽${Number(o.total_price||0).toLocaleString('ru')}</td></tr>`).join('')+`</tbody></table>`;
 }
 
-function renderActiveSessions(sessions) {
-  const el = document.getElementById('active-sessions-list');
-  if (!sessions || !sessions.length) { el.innerHTML = '<div class="empty">Активных сеансов нет</div>'; return; }
-  el.innerHTML = `<table><thead><tr><th>Клиент</th><th>ПК</th><th>Тариф</th><th>Начало</th></tr></thead><tbody>` +
-    sessions.slice(0,8).map(s => `<tr>
-      <td>${s.client_name || '—'}</td>
-      <td>${s.network_name || '—'}</td>
-      <td>${s.tariff_name || '—'}</td>
-      <td>${s.start_time ? new Date(s.start_time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) : '—'}</td>
-    </tr>`).join('') + `</tbody></table>`;
-}
-
-function renderRecentOrders(orders) {
-  const el = document.getElementById('recent-orders-list');
-  if (!orders || !orders.length) { el.innerHTML = '<div class="empty">Заказов нет</div>'; return; }
-  el.innerHTML = `<table><thead><tr><th>Клиент</th><th>Время</th><th>Сумма</th></tr></thead><tbody>` +
-    orders.map(o => `<tr>
-      <td>${o.client_name || '—'}</td>
-      <td>${o.order_time ? new Date(o.order_time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) : '—'}</td>
-      <td>₽${Number(o.total_price || 0).toLocaleString('ru')}</td>
-    </tr>`).join('') + `</tbody></table>`;
-}
-
+// ─── КЛИЕНТЫ ──────────────────────────────────────────────────────────────
 async function loadClients() {
   const data = await api('/api/clients');
   allClients = data || [];
@@ -368,131 +379,459 @@ async function loadClients() {
 function renderClients(list) {
   const el = document.getElementById('clients-body');
   if (!list.length) { el.innerHTML = '<div class="empty">Клиентов нет</div>'; return; }
-  el.innerHTML = `<table><thead><tr><th>#</th><th>ФИО</th><th>Телефон</th><th>Возраст</th><th>Визитов</th></tr></thead><tbody>` +
-    list.map(c => `<tr>
+  el.innerHTML = `<table><thead><tr><th>#</th><th>ФИО</th><th>Телефон</th><th>Возраст</th><th>Визитов</th><th></th></tr></thead><tbody>`+
+    list.map(c=>`<tr>
       <td style="color:var(--muted)">${c.id_client}</td>
       <td>${c.full_name}</td>
-      <td style="color:var(--muted)">${c.phone || '—'}</td>
-      <td>${c.age || '—'}</td>
+      <td style="color:var(--muted)">${c.phone||'—'}</td>
+      <td>${c.age||'—'}</td>
       <td><span style="color:var(--accent);font-weight:500">${c.visit_count}</span></td>
-    </tr>`).join('') + `</tbody></table>`;
+      <td style="white-space:nowrap">
+        <button class="btn-icon btn-edit" onclick="openEditClient(${c.id_client})" title="Редактировать">✏️</button>
+        <button class="btn-icon btn-del"  onclick="deleteClient(${c.id_client})"   title="Удалить">🗑️</button>
+      </td>
+    </tr>`).join('')+`</tbody></table>`;
 }
 
 function filterClients(q) {
-  const filtered = allClients.filter(c =>
-    (c.full_name || '').toLowerCase().includes(q.toLowerCase()) ||
-    (c.phone || '').includes(q)
-  );
-  renderClients(filtered);
+  renderClients(allClients.filter(c=>(c.full_name||'').toLowerCase().includes(q.toLowerCase())||(c.phone||'').includes(q)));
 }
 
+window.openAddModal = async function() {
+  if (currentPage === 'clients') {
+    editingClientId = null;
+    document.getElementById('modal-client-title').textContent = 'Новый клиент';
+    document.getElementById('btn-save-client').textContent = 'Добавить';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-phone').value = '';
+    document.getElementById('f-age').value = '';
+    document.getElementById('modal-client').classList.add('open');
+  } else if (currentPage === 'sessions') {
+    const [clients, halls, allComputers, tariffs, activeSessions] = await Promise.all([
+      api('/api/clients'), api('/api/halls'), api('/api/computers'), api('/api/tariffs'),
+      api('/api/sessions?status=active')
+    ]);
+    // Собираем id клиентов с активным сеансом (защита от __error)
+    const safeActive = Array.isArray(activeSessions) ? activeSessions : [];
+    const safeClients = Array.isArray(clients) ? clients : [];
+    const safeHalls = Array.isArray(halls) ? halls : [];
+    const safeTariffs = Array.isArray(tariffs) ? tariffs : [];
+    const safeComputers = Array.isArray(allComputers) ? allComputers : [];
+    const activeClientIds = new Set(safeActive.map(s => s.id_client));
+    window._sessionComputers = safeComputers;
+    // Клиентов с активным сеансом помечаем как disabled
+    document.getElementById('fs-client').innerHTML = safeClients.map(d => {
+      const hasActive = activeClientIds.has(d.id_client);
+      return '<option value="' + d.id_client + '"' + (hasActive ? ' disabled style="color:var(--red)"' : '') + '>'
+        + d.full_name + (hasActive ? ' — уже в сеансе' : '') + '</option>';
+    }).join('');
+    // Выбираем первого НЕ занятого клиента
+    const fsel = document.getElementById('fs-client');
+    for (let opt of fsel.options) { if (!opt.disabled) { opt.selected = true; break; } }
+    document.getElementById('fs-hall').innerHTML   = safeHalls.map(d => '<option value="' + d.id_hall + '">' + d.category + (d.tariff_name ? ' · ' + d.tariff_name : '') + '</option>').join('');
+    document.getElementById('fs-tariff').innerHTML = safeTariffs.map(d => '<option value="' + d.id_tariff + '">' + d.name + ' — ₽' + d.price + '/ч</option>').join('');
+    // Сброс поля времени окончания
+    filterSessionComputers();
+    document.getElementById('modal-session').classList.add('open');
+  }
+};
+
+function openEditClient(id) {
+  const c = allClients.find(x => x.id_client === id);
+  if (!c) return;
+  editingClientId = id;
+  document.getElementById('modal-client-title').textContent = 'Редактировать клиента';
+  document.getElementById('btn-save-client').textContent = 'Сохранить';
+  document.getElementById('f-name').value = c.full_name || '';
+  document.getElementById('f-phone').value = c.phone || '';
+  document.getElementById('f-age').value = c.age || '';
+  document.getElementById('modal-client').classList.add('open');
+}
+
+async function saveClient() {
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const age   = parseInt(document.getElementById('f-age').value) || null;
+  if (!name) { alert('Введите ФИО'); return; }
+  const body = JSON.stringify({ full_name: name, phone: phone||null, age });
+  const r = editingClientId
+    ? await fetch(`/api/clients/${editingClientId}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body })
+    : await fetch('/api/clients',                    { method:'POST',  headers:{'Content-Type':'application/json'}, body });
+  if (r.ok) { closeAllModals(); loadClients(); }
+  else { const e = await r.json().catch(()=>({})); alert(e.detail||'Ошибка'); }
+}
+
+async function deleteClient(id) {
+  if (!confirm('Удалить клиента?')) return;
+  const r = await fetch(`/api/clients/${id}`, { method:'DELETE' });
+  if (r.ok) loadClients(); else alert('Ошибка при удалении');
+}
+
+// ─── СЕАНСЫ ───────────────────────────────────────────────────────────────
 async function loadSessions() {
-  const [stats, sessions] = await Promise.all([
-    api('/api/sessions/stats/today'), api('/api/sessions')
-  ]);
-  if (stats) {
+  const [stats, sessions] = await Promise.all([api('/api/sessions/stats/today'), api('/api/sessions')]);
+  if (stats && !stats.__error) {
     document.getElementById('s-active').textContent = stats.active_count ?? '—';
-    document.getElementById('s-today').textContent = stats.today_count ?? '—';
-    document.getElementById('s-avg').textContent = stats.avg_hours ?? '—';
+    document.getElementById('s-today').textContent  = stats.today_count  ?? '—';
+    document.getElementById('s-avg').textContent    = stats.avg_hours    ?? '—';
   }
   const el = document.getElementById('sessions-body');
-  if (!sessions || !sessions.length) { el.innerHTML = '<div class="empty">Сеансов нет</div>'; return; }
-  el.innerHTML = `<table><thead><tr><th>#</th><th>Клиент</th><th>ПК</th><th>Тариф</th><th>Начало</th><th>Конец</th><th>Статус</th></tr></thead><tbody>` +
-    sessions.slice(0,50).map(s => `<tr>
+  if (!sessions || sessions.__error || !Array.isArray(sessions)) {
+    el.innerHTML = '<div class="empty" style="color:var(--red)">Ошибка загрузки: ' + (sessions?.__error || 'нет данных') + '</div>';
+    return;
+  }
+  if (!sessions.length) { el.innerHTML = '<div class="empty">Сеансов нет</div>'; return; }
+  startCountdowns(sessions);
+  el.innerHTML = `<table><thead><tr><th>#</th><th>Клиент</th><th>ПК</th><th>Тариф</th><th>Начало</th><th>Конец / план</th><th>Статус</th><th></th></tr></thead><tbody>`+
+    sessions.slice(0,50).map(s=>`<tr>
       <td style="color:var(--muted)">${s.id_session}</td>
-      <td>${s.client_name || '—'}</td>
-      <td>${s.network_name || '—'}</td>
-      <td>${s.tariff_name || '—'}</td>
-      <td>${s.start_time ? new Date(s.start_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '—'}</td>
-      <td>${s.end_time ? new Date(s.end_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '—'}</td>
-      <td><span class="badge badge-${s.status === 'active' ? 'active' : 'done'}">${s.status === 'active' ? 'Активен' : 'Завершён'}</span></td>
-    </tr>`).join('') + `</tbody></table>`;
+      <td>${s.client_name||'—'}</td>
+      <td>${s.network_name||'—'}</td>
+      <td>${s.tariff_name||'—'}</td>
+      <td>${s.start_time?new Date(s.start_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—'}</td>
+      <td>${s.end_time ? new Date(s.end_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : (s.planned_end_time ? '<span style="color:var(--muted)">до ' + new Date(s.planned_end_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) + '</span>' : '—')}</td>
+      <td>${s.status==='active'
+        ? '<span class="badge badge-active">Активен</span>' + (s.planned_end_time ? ' <span id="ct-'+s.id_session+'" style="font-size:11px;color:var(--muted)"></span>' : '')
+        : '<span class="badge badge-done">Завершён</span>'
+      }</td>
+      <td style="white-space:nowrap">
+        ${s.status==='active'?`<button class="btn-icon btn-end" onclick="endSession(${s.id_session})" title="Завершить">⏹️</button>`:''}
+        <button class="btn-icon btn-del" onclick="deleteSession(${s.id_session})" title="Удалить">🗑️</button>
+      </td>
+    </tr>`).join('')+`</tbody></table>`;
+}
+
+function filterSessionComputers() {
+  const hallId = parseInt(document.getElementById('fs-hall').value);
+  const pcs = (window._sessionComputers || []).filter(c => c.id_hall === hallId);
+  const free = pcs.filter(c => normalizeStatus(c.status) === 'free');
+  const sel = document.getElementById('fs-computer');
+  if (!free.length) {
+    sel.innerHTML = '<option value="" disabled selected>Нет свободных ПК в этом зале</option>';
+  } else {
+    sel.innerHTML = free.map(c => '<option value="' + c.id_computer + '">' + c.network_name + '</option>').join('');
+  }
+}
+
+async function addSession() {
+  const sel = document.getElementById('fs-client');
+  const selectedOpt = sel.options[sel.selectedIndex];
+  if (selectedOpt && selectedOpt.disabled) {
+    alert('Нельзя создать сеанс: у этого клиента уже есть активный сеанс. Сначала завершите его.');
+    return;
+  }
+  const id_client   = parseInt(sel.value);
+  const id_computer = parseInt(document.getElementById('fs-computer').value);
+  const id_tariff   = parseInt(document.getElementById('fs-tariff').value);
+
+  if (!id_client || !id_computer || !id_tariff) {
+    alert('Заполните все поля');
+    return;
+  }
+
+  const body = JSON.stringify({ id_client, id_computer, id_tariff });
+  const r = await fetch('/api/sessions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+
+  if (r.ok) {
+    closeAllModals();
+    loadSessions();
+  } else {
+    const e = await r.json().catch(() => ({}));
+    alert(e.detail || 'Ошибка при создании сеанса');
+  }
+}
+
+async function endSession(id) {
+  if (!confirm('Завершить сеанс?')) return;
+  const r = await fetch(`/api/sessions/${id}/end`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body:'{}' });
+  if (r.ok) loadSessions(); else alert('Ошибка');
+}
+
+async function deleteSession(id) {
+  if (!confirm('Удалить запись о сеансе?')) return;
+  const r = await fetch(`/api/sessions/${id}`, { method:'DELETE' });
+  if (r.ok) loadSessions(); else alert('Ошибка при удалении');
+}
+
+// ─── ЗАЛЫ ─────────────────────────────────────────────────────────────────
+function normalizeStatus(raw) {
+  if (!raw) return 'free';
+  const s = raw.toString().toLowerCase();
+  if (['free','свободен','available','доступен'].includes(s)) return 'free';
+  if (['busy','занят'].includes(s)) return 'busy';
+  if (['repair','ремонт','в ремонте'].includes(s)) return 'repair';
+  return 'free';
 }
 
 async function loadHalls() {
-  const [halls, computers] = await Promise.all([
-    api('/api/halls'), api('/api/computers')
-  ]);
+  const [halls, computers] = await Promise.all([api('/api/halls'), api('/api/computers')]);
   const el = document.getElementById('halls-body');
-  if (!halls || !halls.length) { el.innerHTML = '<div class="empty">Залов нет</div>'; return; }
+  if (!halls?.length) { el.innerHTML = '<div class="empty">Залов нет</div>'; return; }
+  const statusLabel = { free:'Свободен', busy:'Занят', repair:'Ремонт' };
+  const statusBadge = { free:'badge-free', busy:'badge-busy', repair:'badge-repair' };
   el.innerHTML = halls.map(h => {
-    const pcs = (computers || []).filter(c => c.id_hall === h.id_hall);
-    return `<div class="card" style="margin-bottom:16px">
-      <div class="card-head">
-        <span class="card-title">${h.category} · ${h.tariff_name || 'Без тарифа'} · ₽${h.tariff_price || 0}/ч</span>
-        <span style="font-size:12px;color:var(--muted)">
-          <span style="color:var(--teal)">${h.free_pcs || 0} свободно</span> /
-          <span style="color:var(--accent)">${h.busy_pcs || 0} занято</span> /
-          ${h.total_pcs || 0} всего
-        </span>
-      </div>
-      <table><thead><tr><th>ПК</th><th>Сетевое имя</th><th>Статус</th></tr></thead><tbody>` +
-      (pcs.length ? pcs.map(c => `<tr>
-        <td>PC-${String(c.id_computer).padStart(2,'0')}</td>
-        <td style="color:var(--muted)">${c.network_name}</td>
-        <td><span class="badge badge-${c.status}">${{free:'Свободен',busy:'Занят',repair:'Ремонт'}[c.status] || c.status}</span></td>
-      </tr>`).join('') : `<tr><td colspan="3" style="color:var(--muted);padding:20px">Нет ПК в этом зале</td></tr>`)
-      + `</tbody></table></div>`;
+    const pcs = (computers||[]).filter(c => c.id_hall === h.id_hall);
+    const freeN   = pcs.filter(c => normalizeStatus(c.status) === 'free').length;
+    const busyN   = pcs.filter(c => normalizeStatus(c.status) === 'busy').length;
+    const repairN = pcs.filter(c => normalizeStatus(c.status) === 'repair').length;
+    const rows = pcs.length ? pcs.map(c => {
+      const ns = normalizeStatus(c.status);
+      return '<tr>'
+        + '<td>PC-' + String(c.id_computer).padStart(2,'0') + '</td>'
+        + '<td style="color:var(--muted)">' + c.network_name + '</td>'
+        + '<td><span class="badge ' + statusBadge[ns] + '">' + statusLabel[ns] + '</span></td>'
+        + '<td><select class="form-input" style="width:130px;padding:4px 8px;font-size:12px" onchange="changeComputerStatus(' + c.id_computer + ',this.value)">'
+        + '<option value="free"'   + (ns==='free'   ? ' selected' : '') + '>🟢 Свободен</option>'
+        + '<option value="busy"'   + (ns==='busy'   ? ' selected' : '') + '>🔴 Занят</option>'
+        + '<option value="repair"' + (ns==='repair' ? ' selected' : '') + '>🟡 Ремонт</option>'
+        + '</select></td>'
+        + '<td><button class="btn-icon btn-del" onclick="deleteComputer(' + c.id_computer + ')" title="Удалить">🗑️</button></td>'
+        + '</tr>';
+    }).join('') : '<tr><td colspan="5" style="color:var(--muted);padding:20px">Нет ПК в этом зале</td></tr>';
+    return '<div class="card" style="margin-bottom:16px">'
+      + '<div class="card-head">'
+      + '<span class="card-title">' + h.category + ' · ' + (h.tariff_name||'Без тарифа') + ' · ₽' + (h.tariff_price||0) + '/ч</span>'
+      + '<span style="font-size:12px;color:var(--muted)">'
+      + '<span style="color:var(--teal)">' + freeN + ' свободно</span> / '
+      + '<span style="color:var(--red)">' + busyN + ' занято</span> / '
+      + '<span style="color:var(--accent)">' + repairN + ' ремонт</span> / '
+      + pcs.length + ' всего'
+      + '</span></div>'
+      + '<table><thead><tr><th>ПК</th><th>Сетевое имя</th><th>Статус</th><th>Сменить</th><th></th></tr></thead>'
+      + '<tbody>' + rows + '</tbody></table></div>';
   }).join('');
 }
 
+async function deleteComputer(id) {
+  if (!confirm('Удалить компьютер?')) return;
+  const r = await fetch(`/api/computers/${id}`, { method:'DELETE' });
+  if (r.ok) loadHalls(); else alert('Ошибка при удалении');
+}
+
+async function changeComputerStatus(id, status) {
+  const r = await fetch(`/api/computers/${id}/status`, {
+    method: 'PATCH',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ status })
+  });
+  if (r.ok) loadHalls(); else { alert('Ошибка смены статуса'); loadHalls(); }
+}
+
+// ─── ЗАКАЗЫ ───────────────────────────────────────────────────────────────
 async function loadOrders() {
   const orders = await api('/api/orders');
   const el = document.getElementById('orders-body');
-  if (!orders || !orders.length) { el.innerHTML = '<div class="empty">Заказов нет</div>'; return; }
-  el.innerHTML = `<table><thead><tr><th>#</th><th>Клиент</th><th>Время</th><th>Позиций</th><th>Сумма</th></tr></thead><tbody>` +
-    orders.map(o => `<tr>
+  if (!orders?.length) { el.innerHTML = '<div class="empty">Заказов нет</div>'; return; }
+  el.innerHTML = `<table><thead><tr><th>#</th><th>Клиент</th><th>Время</th><th>Позиций</th><th>Сумма</th><th></th></tr></thead><tbody>`+
+    orders.map(o=>`<tr>
       <td style="color:var(--muted)">${o.id_order}</td>
-      <td>${o.client_name || '—'}</td>
-      <td style="color:var(--muted)">${o.order_time ? new Date(o.order_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '—'}</td>
+      <td>${o.client_name||'—'}</td>
+      <td style="color:var(--muted)">${o.order_time?new Date(o.order_time).toLocaleString('ru-RU',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—'}</td>
       <td>${o.product_count}</td>
       <td style="color:var(--accent);font-weight:500">₽${Number(o.total_price||0).toLocaleString('ru')}</td>
-    </tr>`).join('') + `</tbody></table>`;
+      <td><button class="btn-icon btn-del" onclick="deleteOrder(${o.id_order})" title="Удалить">🗑️</button></td>
+    </tr>`).join('')+`</tbody></table>`;
 }
 
+async function deleteOrder(id) {
+  if (!confirm('Удалить заказ?')) return;
+  const r = await fetch(`/api/orders/${id}`, { method:'DELETE' });
+  if (r.ok) loadOrders(); else alert('Ошибка при удалении');
+}
+
+// ─── ПЕРСОНАЛ ─────────────────────────────────────────────────────────────
 async function loadStaff() {
   const staff = await api('/api/staff');
   const el = document.getElementById('staff-body');
-  if (!staff || !staff.length) { el.innerHTML = '<div class="empty">Персонала нет</div>'; return; }
-  el.innerHTML = `<table><thead><tr><th>#</th><th>ФИО</th><th>Категория</th><th>Телефон</th><th>Смена</th></tr></thead><tbody>` +
-    staff.map(s => `<tr>
+  if (!staff?.length) { el.innerHTML = '<div class="empty">Персонала нет</div>'; return; }
+  el.innerHTML = `<table><thead><tr><th>#</th><th>ФИО</th><th>Категория</th><th>Телефон</th><th>Смена</th><th></th></tr></thead><tbody>`+
+    staff.map(s=>`<tr>
       <td style="color:var(--muted)">${s.id_staff}</td>
       <td>${s.full_name}</td>
-      <td><span class="badge badge-active">${s.category || '—'}</span></td>
-      <td style="color:var(--muted)">${s.phone || '—'}</td>
-      <td style="color:var(--muted)">${s.shift_start || '—'} — ${s.shift_end || '—'}</td>
-    </tr>`).join('') + `</tbody></table>`;
+      <td><span class="badge badge-active">${s.category||'—'}</span></td>
+      <td style="color:var(--muted)">${s.phone||'—'}</td>
+      <td style="color:var(--muted)">${s.shift_start||'—'} — ${s.shift_end||'—'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn-icon btn-edit" onclick="openEditStaff(${s.id_staff},'${(s.full_name||'').replace(/'/g,"\\'")}','${s.category||''}','${s.phone||''}','${s.address||''}','${s.shift_start||''}','${s.shift_end||''}')" title="Редактировать">✏️</button>
+        <button class="btn-icon btn-del"  onclick="deleteStaff(${s.id_staff})" title="Удалить">🗑️</button>
+      </td>
+    </tr>`).join('')+`</tbody></table>`;
 }
 
-function openAddModal() {
-  if (currentPage === 'clients') document.getElementById('modal').classList.add('open');
+function openEditStaff(id, name, cat, phone, addr, start, end) {
+  editingStaffId = id;
+  document.getElementById('modal-staff-title').textContent = 'Редактировать сотрудника';
+  document.getElementById('fst-name').value  = name;
+  document.getElementById('fst-cat').value   = cat;
+  document.getElementById('fst-phone').value = phone;
+  document.getElementById('fst-addr').value  = addr;
+  document.getElementById('fst-start').value = start;
+  document.getElementById('fst-end').value   = end;
+  document.getElementById('modal-staff').classList.add('open');
 }
-function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
-async function addClient() {
-  const name = document.getElementById('f-name').value.trim();
-  const phone = document.getElementById('f-phone').value.trim();
-  const age = parseInt(document.getElementById('f-age').value) || null;
-  if (!name) { alert('Введите ФИО'); return; }
-  const r = await fetch('/api/clients', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ full_name: name, phone: phone || null, age })
+async function saveStaff() {
+  const body = JSON.stringify({
+    full_name:   document.getElementById('fst-name').value.trim()||undefined,
+    category:    document.getElementById('fst-cat').value.trim()||null,
+    phone:       document.getElementById('fst-phone').value.trim()||null,
+    address:     document.getElementById('fst-addr').value.trim()||null,
+    shift_start: document.getElementById('fst-start').value.trim()||null,
+    shift_end:   document.getElementById('fst-end').value.trim()||null,
   });
-  if (r.ok) { closeModal(); loadClients(); }
-  else { alert('Ошибка при добавлении'); }
+  const r = await fetch(`/api/staff/${editingStaffId}`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body });
+  if (r.ok) { closeAllModals(); loadStaff(); }
+  else { const e = await r.json().catch(()=>({})); alert(e.detail||'Ошибка'); }
 }
 
-document.getElementById('modal').addEventListener('click', e => {
-  if (e.target === e.currentTarget) closeModal();
-});
-
-function tick() {
-  document.getElementById('clock').textContent = new Date().toLocaleTimeString('ru-RU');
+async function deleteStaff(id) {
+  if (!confirm('Удалить сотрудника?')) return;
+  const r = await fetch(`/api/staff/${id}`, { method:'DELETE' });
+  if (r.ok) loadStaff(); else alert('Ошибка при удалении');
 }
+
+// ─── АНАЛИТИКА ────────────────────────────────────────────────────────────
+function analyticsError(el, msg) {
+  el.innerHTML = '<div class="empty" style="color:var(--red)">Ошибка: ' + msg + '</div>';
+}
+async function runTopClients() {
+  const from  = document.getElementById('a1-from').value;
+  const to    = document.getElementById('a1-to').value;
+  const limit = document.getElementById('a1-limit').value || 10;
+  if (!from||!to) { alert('Укажите период'); return; }
+  const el = document.getElementById('a1-result');
+  el.innerHTML = '<div class="loading pulse">Загрузка...</div>';
+  const data = await api('/api/analytics/top-clients?date_from=' + from + '&date_to=' + to + '&limit=' + limit);
+  if (!data || data.__error) { analyticsError(el, (data && data.__error) || 'нет ответа от сервера'); return; }
+  if (!data.length) { el.innerHTML = '<div class="empty">Нет данных за период</div>'; return; }
+  let rows = '';
+  data.forEach((r,i) => {
+    rows += '<tr>'
+      + '<td style="color:var(--muted)">' + (i+1) + '</td>'
+      + '<td>' + r.full_name + '</td>'
+      + '<td style="color:var(--muted)">' + (r.phone||'—') + '</td>'
+      + '<td style="color:var(--accent);font-weight:500">' + r.total_sessions + '</td>'
+      + '<td>₽' + Number(r.orders_total).toLocaleString('ru') + '</td>'
+      + '</tr>';
+  });
+  el.innerHTML = '<table><thead><tr><th>#</th><th>Клиент</th><th>Телефон</th><th>Сеансов</th><th>Заказы ₽</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+async function runHallLoad() {
+  const date = document.getElementById('a2-date').value;
+  if (!date) { alert('Укажите дату'); return; }
+  const el = document.getElementById('a2-result');
+  el.innerHTML = '<div class="loading pulse">Загрузка...</div>';
+  const data = await api('/api/analytics/hall-load?target_date=' + date);
+  if (!data || data.__error) { analyticsError(el, (data && data.__error) || 'нет ответа от сервера'); return; }
+  if (!data.length) { el.innerHTML = '<div class="empty">Нет данных</div>'; return; }
+  let rows = '';
+  data.forEach(r => {
+    rows += '<tr>'
+      + '<td>' + r.hall_category + '</td>'
+      + '<td>' + (r.tariff_name||'—') + '</td>'
+      + '<td style="color:var(--muted)">₽' + (r.tariff_price||0) + '/ч</td>'
+      + '<td><span style="color:var(--accent);font-weight:500">' + r.session_count + '</span></td>'
+      + '<td>' + (r.avg_hours||'—') + '</td>'
+      + '</tr>';
+  });
+  el.innerHTML = '<table><thead><tr><th>Зал</th><th>Тариф</th><th>Цена/ч</th><th>Сеансов</th><th>Ср. часов</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+async function runTopProducts() {
+  const limit = document.getElementById('a3-limit').value || 10;
+  const el = document.getElementById('a3-result');
+  el.innerHTML = '<div class="loading pulse">Загрузка...</div>';
+  const data = await api('/api/analytics/top-products?limit=' + limit);
+  if (!data || data.__error) { analyticsError(el, (data && data.__error) || 'нет ответа от сервера'); return; }
+  if (!data.length) { el.innerHTML = '<div class="empty">Нет данных</div>'; return; }
+  let rows = '';
+  data.forEach((r,i) => {
+    rows += '<tr>'
+      + '<td style="color:var(--muted)">' + (i+1) + '</td>'
+      + '<td>' + r.name + '</td>'
+      + '<td><span class="badge badge-active">' + (r.category||'—') + '</span></td>'
+      + '<td style="color:var(--muted)">₽' + Number(r.price).toLocaleString('ru') + '</td>'
+      + '<td style="color:var(--accent);font-weight:500">' + r.order_count + '</td>'
+      + '<td style="color:var(--teal)">₽' + Number(r.total_revenue).toLocaleString('ru') + '</td>'
+      + '</tr>';
+  });
+  el.innerHTML = '<table><thead><tr><th>#</th><th>Продукт</th><th>Категория</th><th>Цена</th><th>Заказов</th><th>Выручка ₽</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+// ─── ЧАСЫ ─────────────────────────────────────────────────────────────────
+function tick() { document.getElementById('clock').textContent = new Date().toLocaleTimeString('ru-RU'); }
 tick(); setInterval(tick, 1000);
 
+// ─── АВТОЗАВЕРШЕНИЕ СЕАНСОВ ────────────────────────────────────────────────
+// Каждые 30 секунд проверяем просроченные сеансы на сервере
+async function checkExpiredSessions() {
+  const r = await fetch('/api/sessions/auto-end-expired', { method: 'POST' });
+  if (r.ok) {
+    const data = await r.json();
+    if (data.count > 0) {
+      // Обновляем UI если завершились сеансы
+      if (currentPage === 'sessions') loadSessions();
+      if (currentPage === 'overview') loadOverview();
+setInterval(() => { if (currentPage === 'overview') loadOverview(); }, 60000);
+    }
+  }
+}
+checkExpiredSessions();
+setInterval(checkExpiredSessions, 30000);
+
+// Countdown таймеры для активных сеансов с planned_end_time
+let _countdownSessions = [];
+function startCountdowns(sessions) {
+  _countdownSessions = (sessions || []).filter(s => s.status === 'active' && s.planned_end_time);
+}
+function tickCountdowns() {
+  const now = Date.now();
+  _countdownSessions.forEach(s => {
+    const el = document.getElementById('ct-' + s.id_session);
+    if (!el) return;
+    const diff = new Date(s.planned_end_time).getTime() - now;
+    if (diff <= 0) {
+      el.textContent = '⏰ время вышло';
+      el.style.color = 'var(--red)';
+    } else {
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      el.textContent = (h > 0 ? h + 'ч ' : '') + m + 'м ' + sec + 'с';
+      el.style.color = diff < 300000 ? 'var(--red)' : 'var(--muted)'; // красный за 5 мин
+    }
+  });
+}
+setInterval(tickCountdowns, 1000);
+
+// init today's dates for analytics
+const today = new Date().toISOString().slice(0,10);
+const monthAgo = new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+document.getElementById('a1-from').value = monthAgo;
+document.getElementById('a1-to').value   = today;
+document.getElementById('a2-date').value = today;
+
 loadOverview();
+
+let clientSortKey = null;
+let clientSortAsc = true;
+function filterClients(q) {
+  let list = allClients.filter(c=>(c.full_name||'').toLowerCase().includes(q.toLowerCase())||(c.phone||'').includes(q));
+  if (clientSortKey) list = applySortClients(list);
+  renderClients(list);
+}
+function applySortClients(list) {
+  return [...list].sort((a,b) => {
+    const av = clientSortKey === 'name' ? (a.full_name||'') : (a.visit_count||0);
+    const bv = clientSortKey === 'name' ? (b.full_name||'') : (b.visit_count||0);
+    if (av < bv) return clientSortAsc ? -1 : 1;
+    if (av > bv) return clientSortAsc ?  1 : -1;
+    return 0;  });
+}
+function sortClients(key) {
+  if (clientSortKey === key) clientSortAsc = !clientSortAsc;
+  else { clientSortKey = key; clientSortAsc = key !== 'visits'; }
+  renderClients(applySortClients(allClients));
+}
 </script>
 </body>
 </html>
